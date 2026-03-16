@@ -1,0 +1,94 @@
+commit	val_bpb	memory_gb	status	description
+7fae8c8	1.108442	12.2	keep	baseline
+8088253	1.119975	11.9	discard	ablation: remove value embeddings
+ec3a7d1	1.116071	11.8	discard	ablation: remove x0 residual stream
+f1507f0	1.131771	11.2	discard	ablation: remove QK-normalization
+9efc3c9	1.112421	12.2	discard	ablation: all-long attention (no sliding window)
+ca045b5	1.116314	12.2	discard	ablation: remove logit soft-capping
+02dfad3	1.125574	12.2	discard	ablation: GELU instead of ReLU-squared
+36d7e37	1.279848	12.2	discard	ablation: AdamW for all params (no Muon)
+58ac8ab	1.110322	11.8	discard	ablation: fixed resid_lambdas=1 (no learned scaling)
+c9d1e82	1.111553	12.2	discard	warmdown_ratio=0.3 (shorter cooldown)
+c9128a3	1.112985	12.3	discard	SwiGLU MLP (replace ReLU-squared)
+72e91db	1.119078	14.8	discard	wider model ASPECT_RATIO=160 (640-dim, 40.6M params)
+3622ed3	1.113274	12.2	discard	HEAD_DIM=64 (8 heads, 29.4M params)
+10f25ba	1.111514	12.2	discard	higher Muon LR: MATRIX_LR=0.08
+1fec36c	1.110699	12.2	discard	short warmup WARMUP_RATIO=0.05
+b79e146	1.108263	12.5	discard	VE on all layers (37.7M params, no improvement)
+5b75a80	1.113202	14.2	discard	wider MLP 6x (33.6M params, 829 steps)
+d9f4e05	1.111543	6.2	discard	smaller batch B=32 T=2^16 (1879 steps)
+bfc7ea6	0.000000	0.0	crash	LayerNorm: dtype mismatch (f32 vs bf16)
+f2481ad	1.112856	11.3	discard	GQA n_kv_head=2 (24.1M params)
+ff0d605	1.111901	14.7	discard	DEPTH=5 ASPECT_RATIO=102 (512 dim, 36.7M params)
+4eaa990	1.106205	12.2	keep	lower weight decay 0.05 (from 0.2)
+5a16d8e	1.105163	12.2	keep	zero weight decay
+27d72a0	1.113037	12.2	discard	Muon ns_steps=3 (from 5)
+ad02750	1.105425	12.2	discard	FINAL_LR_FRAC=0.1 (non-zero final LR)
+1fd595e	1.252962	14.3	discard	auxiliary intermediate loss (0.1 weight, much slower)
+c12c5e6	1.126970	12.1	discard	weight-tied 2 unique blocks (23.1M params)
+9f4f3fe	1.435551	16.2	discard	label smoothing 0.1 (terrible)
+a12ba88	1.111392	12.2	discard	higher softcap 30 (from 15)
+47f7209	1.107635	12.2	discard	lower softcap 10 (from 15)
+bb3fa42	1.120955	12.2	discard	DenseNet running average residuals
+c41b543	1.110415	12.2	discard	Adam beta1=0.9 (from 0.8)
+f7d3d0d	1.110154	12.2	discard	embedding tying wte=lm_head (29.4M params)
+133d003	1.119270	12.2	discard	MLP-first block order
+8fa2db9	1.106973	12.2	discard	Muon beta2=0.999 (from 0.95)
+56bf4ce	1.134290	11.2	discard	parallel attn+MLP (PaLM-style)
+89653a3	1.111094	12.2	discard	higher unembedding LR 0.02
+376c132	1.108308	12.2	discard	x0_lambda init 0.5 (from 0.2)
+0660b98	1.108827	12.2	discard	faster Muon momentum warmup (100 steps)
+589cd64	1.106228	12.2	discard	variable MLP width 3x early/5x late (29.4M)
+9a8a654	1.111031	12.2	discard	cosine warmdown schedule
+ca71b9d	1.121032	14.1	discard	MoE 2 experts soft routing (29.4M, both experts always computed)
+f0bb300	1.108696	12.2	discard	higher embedding LR 1.5
+5bb8b36	1.107392	12.2	discard	lower embedding LR 0.5
+8e4d7da	1.171915	11.8	discard	post-norm (instead of pre-norm)
+53fe9a9	1.106535	12.2	discard	MATRIX_LR=0.05 (from 0.06)
+52096b5	1.107782	12.2	discard	longer warmdown 0.6 (from 0.5)
+b6c2bf2	1.119589	12.2	discard	ReLU-cubed activation
+1578bdc	1.106628	12.2	discard	gradient clipping max_norm=1.0
+0291ae0	1.108401	12.2	discard	wider VE gate 128 channels (from 32)
+bcc6fee	1.115915	12.2	discard	RoPE base frequency 1000 (from 10000)
+fabf70f	1.105717	12.2	discard	RoPE base frequency 100000 (from 10000)
+42b8e88	1.122817	11.7	discard	DEPTH=3 ASPECT_RATIO=192 (wider but shallower, 35.7M params)
+b85a7b4	1.108647	12.2	discard	Adam beta1=0.9 (from 0.8)
+027b3ed	1.113309	12.3	discard	SwiGLU activation (8d/3 hidden, 29.6M params)
+feb3ec0	1.116241	12.2	discard	HEAD_DIM=64 (8 heads instead of 4, 29.4M params)
+d20ffc9	1.488560	15.4	discard	auxiliary loss at middle layer (0.3 weight)
+e2e9cbf	1.112726	12.2	discard	Muon ns_steps=3 (from 5, 964 steps)
+6fb4c3e	1.106842	12.2	discard	MATRIX_LR=0.08 + gradient clipping max_norm=1.0
+2757d93	1.110653	12.2	discard	seed=137 noise floor test (baseline seed=42 gets 1.1052)
+fb26016	1.128568	18.0	discard	DEPTH=5 (50.8M params, only 541 steps)
+4790a51	1.106725	11.2	discard	3x MLP expansion (27.3M params, 1056 steps, same throughput)
+d2e73bb	1.131518	12.2	discard	cyclic LR 3 cosine cycles (warm restarts destabilize)
+297f41d	1.104918	12.2	keep	MATRIX_LR=0.07 (from 0.06)
+5def181	1.106794	12.2	discard	MATRIX_LR=0.075 (from 0.07, overshot)
+a0d3f2a	1.108034	12.2	discard	UNEMBEDDING_LR=0.016 (from 0.008)
+92e1437	1.107613	12.2	discard	SCALAR_LR=1.0 (from 0.5)
+97e9466	1.104532	12.2	keep	FINAL_LR_FRAC=0.1 (non-zero final LR)
+e61a212	1.105665	12.2	discard	FINAL_LR_FRAC=0.2 (overshot)
+56f12b0	1.105709	12.2	discard	FINAL_LR_FRAC=0.05 (0.1 was better)
+9e2852c	1.105478	12.2	discard	EMBEDDING_LR=0.75 (from 1.0)
+dbc355d	1.105195	12.2	discard	WARMDOWN_RATIO=0.4 (from 0.5)
+dd0955f	1.106029	12.2	discard	WARMDOWN_RATIO=0.6 (from 0.5)
+8e3c93f	1.105598	12.2	discard	cosine warmdown shape (from linear)
+3910bd1	1.108984	12.2	discard	x0_lambda init=0.1 (from 0.2)
+f8b2578	1.112008	12.2	discard	no Muon momentum warmup (start at 0.95)
+95ab3f9	1.106940	12.2	discard	embedding init std=0.5 (from 1.0)
+a0ebfdb	1.104854	12.2	discard	disable NorMuon variance reduction (beta2=None)
+451fcf4	1.107503	12.2	discard	all-long attention LLLL (slower, 938 steps)
+af44e68	1.108989	12.2	discard	larger short window 3/4 context (slower, 917 steps)
+86c0e66	1.101540	12.2	keep	smaller short window 1/4 context (512 tokens, 1014 steps)
+3699578	1.098471	12.2	keep	even shorter window 1/8 context (256 tokens, 1049 steps)
+e585cfd	1.098907	12.2	discard	1/16 context window (128 tokens, too narrow)
+f2da3d5	1.099563	12.2	discard	FINAL_LR_FRAC=0.15 (overshot)
+900f479	1.099312	12.2	discard	all-short windows (no long last layer)
+c11cfd5	1.113345	14.8	discard	ASPECT_RATIO=160 (dim=640, 40.6M params, only 711 steps)
+c3be235	1.102023	14.7	discard	DEPTH=5 ASPECT_RATIO=96 (dim=512, 843 steps)
+bfeffef	1.099966	12.2	discard	3x MLP with short windows (27.3M, 1146 steps)
+b7b3f4e	1.099701	12.2	discard	MATRIX_LR=0.08 with short windows
+ec73a7c	1.098543	12.2	discard	SLSL pattern (2 short + 2 long, 1009 steps)
+0015366	1.106276	12.2	discard	DEPTH=3 ASPECT_RATIO=170 (dim=512, 3 layers, 1282 steps)
+e6a1042	1.102568	12.2	discard	VE only on last layer (25.2M params, hurt quality)
+dfd6b9d	1.101659	12.2	discard	short window 1/6 context (341 tokens, 1011 steps)
